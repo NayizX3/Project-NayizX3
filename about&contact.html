@@ -1,84 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About me | NayizX3</title>
   <link rel="stylesheet" href="style(project_nayizx3).css">
-  <head>
-  <p style="color:black"><title>About me</title></p>
-  </head>
-  
-    <header>
-        <div class="box"><p style="color:purple"><h1>About me</h1></p></div>
-        </header>
-        <p style="color:black"><h2>MENU</h2></p>
-        <body>
-            <div class="projects">
-        <nav>
-            <ul>
-<p style="font-size: x-large;"><li><a href="index.html">Index</a></li></p>
-<p style="font-size: x-large;"><li><a href="projectspage.html">Projects/Work</a></li></p>
-<p style="font-size: x-large;"><li><a href="project_nayizX3.html">Home</a></li></p>
-            </ul>
-        </nav>
-            </div>
-        <main>
-            <section>
-     <h3> Who is NayizX3?</h3>
-    <img src="images/NayizX3 face.jpg" alt="This is me!">
-    <p>
-I am a dark elf succubus that enjoys playing video games and exploring medical herbs with friends and family.
-I want to be able to spread joy and kindness around the world with the content that I create one smile at a time.
-So I put myself as an anime character everything is me but the ears and the horn haha ・・・ʕ ˵ ̿–ᴥ ̿– ˵ ʔ
-    </p>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="box"><h1>About me</h1></div>
+  </header>
+  <h2>MENU</h2>
+  <div class="projects">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Index</a></li>
+        <li><a href="projectspage.html">Projects/Work</a></li>
+        <li><a href="project_nayizX3.html">Home</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main>
+    <section>
+      <h2>Who is NayizX3?</h2>
+      <img src="images/NayizX3 face.jpg" alt="This is me!">
+      <p>I am a dark elf succubus that enjoys playing video games and exploring medical herbs with friends and family.
+        I want to be able to spread joy and kindness around the world with the content that I create one smile at a time.
+        So I put myself as an anime character everything is me but the ears and the horn haha ・・・ʕ ˵ ̿–ᴥ ̿– ˵ ʔ</p>
     </section>
     <section id="hero">
-        <h4><p style="color:purple"></p>Contact me Links Below!</h4>
-        <p> Make sure to follow me on my <a href="mailto:https://linktr.ee/NayizX3">My socials</a>
-        Want to collab? Then contact me @ my <a href="mailto:NayizX3@gmail.com">business email</a> or fill out the form below! 
-        </p>
-
-        <form action="mailto:NayizX3@gmail.com" method="POST" enctype="text/plain" aria-describedby="form-help">
-            <div class="form-field">
-<label for="name">Name:</label>
-<input type="text" name="name" id="name" autocomplete="name"  required aria-describedby="name-error">
-<p class="error" id="name-error">Please enter your name</p>            
-</div>
-
-            <div class="form-field">
-<label for="email">Email:</label>
-<input type="email" name="email" id="email" autocomplete="email" required aria-describedby="email-error">
-<p class="error" id="email-error">Please enter a valid email address</p>
-            </div>
-<div class="form-field">
-<legend>Subject:</legend>
-<input type="text" name="subject" id="subject" required aria-describedby="subject-error">
-<p class="error" id="subject-error">Please enter a subject</p>
-    </div>
-
-<fieldset>
-    <legend>How did you hear about me?</legend>
-    <div class="choice">
-        <input type="radio" name="source" id="socials" value="socials" required aria-describedby="source-error">
-        <label for="socials">Socials</label>
-    </div>
-    <div class="choice">
-        <input type="radio" name="source" id="friend" value="friend">
-        <label for="friend">Friend</label>
-    </div>
-
-</fieldset>
-
-            <div class="form-field">
-<label for="message">Message:</label>
-<textarea name="message" id="message" rows="5" required aria-describedby="message-error"></textarea>
-<p class="error" id="message-error">Please enter your message before entering</p>
-</div>
-
-<button type="submit">Submit</button>
-</form>
-    </section>       
-</main>
-<footer><p>&copy; 2026 NayizX3</p></footer>
+      <h2>Contact me</h2>
+      <p>Make sure to follow me on my <a href="https://linktr.ee/NayizX3">socials</a>.
+        Want to collab? Contact me at my <a href="mailto:NayizX3@gmail.com">business email</a> or use the form below.</p>
+      <button class="form-button" id="form-toggle" type="button" aria-controls="contact-form" aria-expanded="true">Hide contact form</button>
+      <form id="contact-form" action="mailto:NayizX3@gmail.com" method="POST" enctype="text/plain" novalidate>
+        <p id="form-help">Fields marked required must be completed.</p>
+        <div class="form-field">
+          <label for="name">Name (required):</label>
+          <input type="text" name="name" id="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="email">Email (required):</label>
+          <input type="email" name="email" id="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="subject">Subject (required):</label>
+          <input type="text" name="subject" id="subject" required aria-describedby="subject-error">
+          <p class="error" id="subject-error" aria-live="polite"></p>
+        </div>
+        <fieldset>
+          <legend>How did you hear about me? (required)</legend>
+          <div class="choice">
+            <input type="radio" name="source" id="socials" value="socials" required aria-describedby="source-error">
+            <label for="socials">Socials</label>
+          </div>
+          <div class="choice">
+            <input type="radio" name="source" id="friend" value="friend" aria-describedby="source-error">
+            <label for="friend">Friend</label>
+          </div>
+          <p class="error" id="source-error" aria-live="polite"></p>
+        </fieldset>
+        <div class="form-field">
+          <label for="message">Message (required):</label>
+          <textarea name="message" id="message" rows="5" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error" aria-live="polite"></p>
+        </div>
+        <button class="form-button" type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+  <footer><p>&copy; 2026 NayizX3</p></footer>
 </body>
 </html>
