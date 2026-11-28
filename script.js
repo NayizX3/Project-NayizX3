@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     formToggle.setAttribute('aria-expanded', String(!isExpanded));
     contactForm.hidden = isExpanded;
     formToggle.textContent = isExpanded ? 'Show contact form' : 'Hide contact form';
-    if (isExpanded) formToggle.focus();
   });
 
   // Interaction 2: validate required fields and announce errors accessibly.
@@ -68,4 +67,30 @@ document.addEventListener('DOMContentLoaded', () => {
       firstInvalid.focus();
     }
   });
+
+  // Optional bonus: fetch live data from a public API.
+  const factStatus = document.querySelector('#fact-status');
+  const factButton = document.querySelector('#fact-button');
+
+  async function loadFact() {
+    factStatus.textContent = 'Loading a fact…';
+    factButton.disabled = true;
+
+    try {
+      const response = await fetch('https://api.chucknorris.io/jokes/random');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const data = await response.json();
+      if (!data.value) throw new Error('No fact was returned');
+      factStatus.textContent = data.value;
+    } catch (error) {
+      factStatus.textContent = 'Sorry, the live fact could not be loaded. Please try again.';
+      console.error('Fact API error:', error);
+    } finally {
+      factButton.disabled = false;
+    }
+  }
+
+  factButton.addEventListener('click', loadFact);
+  loadFact();
 });

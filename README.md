@@ -1,11 +1,10 @@
-<h1> Changes to Project NayizX3</h1>
+# NayizX3 Project
 
-Fixed h1 on all four pages with heading it h1-h6 (if a h6 is needed)
+## Milestone 3 completion
 
-Taken away u (which was the underlines under the heading named "MENU") on all pages
+- Added a keyboard-accessible show/hide interaction for the contact form.
+- Added JavaScript validation for required fields, accessible in-page errors, and error clearing as fields are corrected.
+- Added a live random-fact API fetch with loading feedback, success output, retry support, and error handling.
+- Added responsive, keyboard-visible styling in `milestone3-interactions.css`.
 
-Changed the color background from "green" to a light green due to the color contrast(On all three pages)
-
-Fixed the font and made it bigger to 18px (might fix it to another size it is just temporary)
-
-added figure/ground and proximity to the schedule page in the html file "index"
+Published URL: https://nayizx3.github.io/Project-NayizX3/about&contact.html

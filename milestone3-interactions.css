@@ -1,4 +1,4 @@
-/* Milestone 3 contact form interactions */
+/* Milestone 3 interactions */
 .error {
   display: none;
   width: 100%;
@@ -11,14 +11,11 @@
   font-weight: 700;
 }
 
-.error.is-visible {
-  display: block;
-}
+.error.is-visible { display: block; }
 
-#contact-form [aria-invalid="true"] {
-  border: 3px solid #7a1f1f;
-}
+#contact-form [aria-invalid="true"] { border: 3px solid #7a1f1f; }
 
+.form-button,
 #form-toggle,
 #contact-form button[type="submit"] {
   min-height: 44px;
@@ -32,12 +29,22 @@
   cursor: pointer;
 }
 
+.form-button:disabled { cursor: wait; opacity: 0.65; }
+
 #form-toggle:focus-visible,
-#contact-form :focus-visible {
+#contact-form :focus-visible,
+#fact-button:focus-visible {
   outline: 3px solid #111;
   outline-offset: 3px;
 }
 
-#contact-form [hidden] {
-  display: none;
+#contact-form[hidden] { display: none; }
+
+.api-card {
+  margin: 30px;
+  padding: 24px;
+  border: 3px solid #111;
+  background: #6fe0ff;
 }
+
+.api-card p { max-width: 800px; }
