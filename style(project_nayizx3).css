@@ -1,3 +1,18 @@
+:root {
+  --spacing-small: 8px;
+  --spacing-medium: 16px;
+  --spacing-large: 24px;
+  --spacing-extra-large: 32px;
+  --radius-medium: 8px;
+  --border-radius: 8px;
+  --primary-color: #005fcc;
+  --light-blue-color: #6fe0ff;
+  --light-blue-color-background-color: #ffffff;
+  --black-color: #000000;
+  --black-color-border: #000000;
+  --background-color: #ffffff;
+}
+
 *{
     box-sizing: border-box;
 }
@@ -44,6 +59,10 @@ footer {
   border: 5px solid black;
 }
 
+.box {
+    max-width: 100%;
+  }
+
 .dim {
 position: absolute;
     inset: 0;
@@ -54,13 +73,14 @@ position: absolute;
 }
 
 .box2 {
- display: flex;
-  max-width: 6000px;
-  height: 200px;
-  margin: 20px;
+ display: block;
+  max-width: 600px;
+  min-height: 200px;
+  margin: 20px auto;
   padding: 25px;
   border: 5px solid black;
   background-color: rgb(155, 155, 155);
+  overflow-x: auto;
 }
 
 
@@ -90,8 +110,9 @@ div {
 
 .weekdays {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(85px, 1fr));
   width: 100%;
+  min-width: 595px;
   overflow: hidden;
 }
 
@@ -101,6 +122,11 @@ div {
   font-size: clamp(11px, 2.6vw, 16px);
   overflow-wrap: anywhere;
 }
+
+.weekdays {
+    grid-template-columns: repeat(7, minmax(85px, 1fr));
+  }
+
 
 .contact-form-card {
   padding: var(--spacing-medium);
@@ -232,6 +258,11 @@ textarea:user-invalid {
     color: green;
     font-weight: bold;
 }
+
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+  }
 
 @media (min-width: 768px) {
   .main-nav ul {
