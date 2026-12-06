@@ -1,11 +1,245 @@
-/* Calendar colors coordinated with the site's green, blue, and black theme. */
+:root {
+  --spacing-small: 8px;
+  --spacing-medium: 16px;
+  --spacing-large: 24px;
+  --spacing-extra-large: 32px;
+  --radius-medium: 8px;
+  --border-radius: 8px;
+  --primary-color: #005fcc;
+  --light-blue-color: #6fe0ff;
+  --light-blue-color-background-color: #ffffff;
+  --black-color: #000000;
+  --black-color-border: #000000;
+  --background-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: rgb(0, 252, 0);
+}
+
+body {
+  margin: 0;
+  background-color: rgb(0, 252, 0);
+  color: black;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 20px;
+}
+
+h1, h2, h3 {
+  font-family: fantasy;
+}
+
+.note {
+  color: black;
+}
+
+#hero {
+  background-color: rgb(0, 252, 0);
+}
+
+header {
+  padding: 24px;
+  border-bottom: 4px solid transparent;
+  margin-bottom: 32px;
+  background-color: rgb(0, 252, 0);
+}
+
+footer {
+  padding: 16px;
+  border-top: 1px solid transparent;
+  margin-top: 32px;
+  background-color: rgb(0, 252, 0);
+}
+
+main,
+section,
+.projects {
+  background-color: rgb(0, 252, 0);
+}
+
+.box {
+  max-width: 100%;
+  min-height: 150px;
+  margin: 10px;
+  padding: 25px;
+  border: 5px solid black;
+  background-color: rgb(0, 252, 0);
+}
+
+.box2 {
+  display: block;
+  max-width: 600px;
+  min-height: 200px;
+  margin: 20px auto;
+  padding: 25px;
+  border: 5px solid black;
+  background-color: rgb(155, 155, 155);
+  overflow-x: auto;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 0 24px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.contact-form-card {
+  padding: var(--spacing-medium);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  background-color: #6fe0ff;
+}
+
+.contact-form-card .form-intro {
+  margin-bottom: var(--spacing-large);
+  padding: 0;
+  border: 0;
+}
+
+.contact-form-card form {
+  max-width: 100%;
+}
+
+.contact-form-card .form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: var(--spacing-medium);
+}
+
+.contact-form-card .form-field > label {
+  display: block;
+  margin: 0 0 var(--spacing-small);
+}
+
+.contact-form-card .form-field > input,
+.contact-form-card .form-field > textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--spacing-small);
+  color: var(--black-color);
+  background-color: var(--light-blue-color-background-color);
+  border: 1px solid var(--black-color-border);
+  border-radius: var(--radius-medium);
+  font: inherit;
+}
+
+.contact-form-card textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-form-card fieldset {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 var(--spacing-medium);
+  padding: var(--spacing-medium);
+  border: 1px solid var(--black-color-border);
+  border-radius: var(--radius-medium);
+}
+
+.contact-form-card legend {
+  padding: 0 var(--spacing-small);
+  font-weight: 700;
+}
+
+.contact-form-card .choice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  margin-top: var(--spacing-small);
+}
+
+.contact-form-card .choice input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--primary-color);
+}
+
+.error {
+  display: none;
+  width: 100%;
+  margin: var(--spacing-small) 0 0;
+  padding: var(--spacing-small) var(--spacing-medium);
+  color: #ffffff;
+  background-color: #7a1f1f;
+  border: 2px solid #ffffff;
+  border-radius: var(--spacing-small);
+  font-weight: 700;
+}
+
+input:user-invalid + .error,
+textarea:user-invalid + .error,
+[aria-invalid="true"] + .error {
+  display: block;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+  border-color: #ffffff;
+}
+
+.contact-form-card input:focus-visible,
+.contact-form-card textarea:focus-visible,
+.contact-form-card button:focus-visible {
+  outline: 3px solid var(--light-blue-color);
+  outline-offset: 3px;
+}
+
+.contact-form-card .form-button {
+  min-height: 44px;
+  padding: var(--spacing-small) var(--spacing-large);
+  color: var(--background-color);
+  background-color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--spacing-small);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form-card .form-button:hover {
+  color: var(--primary-color);
+  background-color: var(--background-color);
+}
+
+.correct {
+  color: green;
+  font-weight: bold;
+}
+
+/* Calendar colors coordinated with the green, blue, and black theme. */
 .calendar-card {
   max-width: 1104px;
   margin: 30px auto;
   overflow: hidden;
   border: 5px solid var(--black-color-border);
   border-radius: var(--radius-medium);
-  background: #ffffff;
+  background: rgb(0, 252, 0);
   color: var(--black-color);
 }
 
@@ -25,7 +259,7 @@
   gap: 16px;
   padding: 20px;
   border-bottom: 3px solid var(--black-color-border);
-  background: #6fe0ff;
+  background: rgb(0, 252, 0);
 }
 
 .date-heading,
@@ -87,7 +321,7 @@
   padding: 4px;
   border: 2px solid var(--black-color-border);
   border-radius: var(--radius-medium);
-  background: #ffffff;
+  background: rgb(0, 252, 0);
 }
 
 .view-option {
@@ -115,13 +349,13 @@
 .month-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  background: #ffffff;
+  background: rgb(0, 252, 0);
 }
 
 .month-weekday {
   padding: 10px 6px;
   border-bottom: 2px solid var(--black-color-border);
-  background: #dff8ff;
+  background: rgb(0, 252, 0);
   text-align: center;
   font-weight: 700;
 }
@@ -130,9 +364,9 @@
   min-height: 92px;
   padding: 8px;
   border: 0;
-  border-right: 1px solid #9edfc0;
-  border-bottom: 1px solid #9edfc0;
-  background: #ffffff;
+  border-right: 1px solid var(--black-color-border);
+  border-bottom: 1px solid var(--black-color-border);
+  background: rgb(0, 252, 0);
   color: var(--black-color);
   text-align: left;
   font: inherit;
@@ -151,12 +385,12 @@
 }
 
 .month-day.is-today {
-  background: rgb(0, 252, 0);
+  background: #ffffff;
 }
 
 .outside-month {
-  background: #f1f1f1;
-  color: #777777;
+  background: rgb(0, 210, 0);
+  color: #333333;
 }
 
 .month-day-number {
@@ -178,7 +412,7 @@
   gap: 16px;
   padding: 16px 20px;
   border-top: 3px solid var(--black-color-border);
-  background: #dff8ff;
+  background: rgb(0, 252, 0);
 }
 
 .legend {
@@ -226,6 +460,12 @@
   border: 0;
 }
 
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 768px) {
   .calendar-toolbar,
   .calendar-footer {
@@ -248,5 +488,38 @@
 
   .month-weekday {
     font-size: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .main-nav ul {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .main-nav a {
+    width: auto;
+    min-width: 120px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #site-header,
+  .main-nav,
+  main {
+    width: 1104px;
+  }
+
+  img {
+    width: 200px;
+  }
+}
+
+@media (max-width: 400px) {
+  #site-header,
+  .main-nav,
+  main {
+    width: calc(100% - 16px);
   }
 }
