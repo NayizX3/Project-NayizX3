@@ -92,8 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadFact();
   }
 
-  // The calendar is intentionally read-only for visitors. To change its schedule,
-  // edit SCHEDULE_EVENTS in this file and publish the update through the repository.
+  // Calendar schedule maintained by the repository owner.
   const calendar = document.querySelector('.calendar-card');
   if (!calendar) return;
 
@@ -107,11 +106,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let focusedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   let view = 'month';
 
-  // Only repository maintainers can change these published events.
-  // Example: { date: '2026-12-06', title: 'Care appointment', time: '14:00', type: 'appointments' }
+  // Add or update published stream schedule events here.
+  // Types: streams, collabs, special-events.
   const SCHEDULE_EVENTS = [];
   const events = SCHEDULE_EVENTS.filter((item) => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.title === 'string')
-    .map((item) => ({ ...item, time: typeof item.time === 'string' ? item.time : '', type: typeof item.type === 'string' ? item.type : 'daily' }));
+    .map((item) => ({ ...item, time: typeof item.time === 'string' ? item.time : '', type: typeof item.type === 'string' ? item.type : 'streams' }));
 
   const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const startOfWeek = (date) => {
@@ -120,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return result;
   };
   const eventsFor = (date) => events.filter((item) => item.date === dateKey(date)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-  const announce = (message) => { announcement.textContent = message; };
+  const announce = (message) => { if (announcement) announcement.textContent = message; };
 
   function renderMonth() {
     const grid = document.createElement('div');
@@ -181,12 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const row = document.createElement('li');
       row.className = `calendar-event ${item.type}`;
       const time = document.createElement('time');
-      if (item.time) {
-        time.dateTime = item.time;
-        time.textContent = item.time;
-      } else {
-        time.textContent = 'All day';
-      }
+      time.textContent = item.time || 'All day';
+      if (item.time) time.dateTime = item.time;
       const name = document.createElement('span');
       name.textContent = item.title;
       row.append(time, name);
@@ -208,9 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
       empty.className = 'calendar-empty';
       empty.textContent = 'Nothing scheduled for this day.';
       day.append(empty);
-    } else {
-      day.append(list);
-    }
+    } else day.append(list);
     viewContainer.replaceChildren(day);
     title.textContent = dayFormatter.format(focusedDate);
   }
@@ -229,7 +222,6 @@ document.addEventListener('DOMContentLoaded', () => {
       selectDay.type = 'button';
       selectDay.className = 'week-day-heading';
       selectDay.textContent = dayFormatter.format(date);
-      selectDay.setAttribute('aria-label', `Show day view for ${dayFormatter.format(date)}`);
       selectDay.addEventListener('click', () => {
         focusedDate = date;
         view = 'day';
@@ -266,20 +258,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function shiftPeriod(amount) {
-    if (view === 'month') {
-      focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth() + amount, 1);
-    } else if (view === 'week') {
-      focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount * 7);
-    } else {
-      focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount);
-    }
+    if (view === 'month') focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth() + amount, 1);
+    else if (view === 'week') focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount * 7);
+    else focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount);
     render();
     announce(title.textContent);
   }
 
-  calendar.querySelector('#previous-period').addEventListener('click', () => shiftPeriod(-1));
-  calendar.querySelector('#next-period').addEventListener('click', () => shiftPeriod(1));
-  calendar.querySelector('#go-today').addEventListener('click', () => {
+  calendar.querySelector('#previous-period')?.addEventListener('click', () => shiftPeriod(-1));
+  calendar.querySelector('#next-period')?.addEventListener('click', () => shiftPeriod(1));
+  calendar.querySelector('#go-today')?.addEventListener('click', () => {
     const now = new Date();
     focusedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     render();
