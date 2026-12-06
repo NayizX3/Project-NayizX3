@@ -92,7 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadFact();
   }
 
-  // Calendar: distinct month, week, and day layouts with working navigation and local event storage.
+  // The calendar is intentionally read-only for visitors. To change its schedule,
+  // edit SCHEDULE_EVENTS in this file and publish the update through the repository.
   const calendar = document.querySelector('.calendar-card');
   if (!calendar) return;
 
@@ -105,16 +106,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const today = new Date();
   let focusedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   let view = 'month';
-  let events = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem('nayiz-calendar-events') || '[]');
-    if (Array.isArray(saved)) {
-      events = saved.filter((item) => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.title === 'string')
-        .map((item) => ({ ...item, time: typeof item.time === 'string' ? item.time : '', type: typeof item.type === 'string' ? item.type : 'daily' }));
-    }
-  } catch (error) {
-    console.warn('Calendar events could not be loaded from this device.', error);
-  }
+
+  // Only repository maintainers can change these published events.
+  // Example: { date: '2026-12-06', title: 'Care appointment', time: '14:00', type: 'appointments' }
+  const SCHEDULE_EVENTS = [];
+  const events = SCHEDULE_EVENTS.filter((item) => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.title === 'string')
+    .map((item) => ({ ...item, time: typeof item.time === 'string' ? item.time : '', type: typeof item.type === 'string' ? item.type : 'daily' }));
 
   const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const startOfWeek = (date) => {
@@ -209,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!list.children.length) {
       const empty = document.createElement('p');
       empty.className = 'calendar-empty';
-      empty.textContent = 'Nothing scheduled for this day. Use “Add time” to add an event.';
+      empty.textContent = 'Nothing scheduled for this day.';
       day.append(empty);
     } else {
       day.append(list);
@@ -294,64 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
     announce(`${button.textContent} view selected.`);
   }));
-
-  const dialog = document.createElement('dialog');
-  dialog.className = 'calendar-dialog';
-  dialog.setAttribute('aria-labelledby', 'calendar-dialog-title');
-  dialog.innerHTML = `
-    <form class="calendar-event-form" method="dialog">
-      <h2 id="calendar-dialog-title">Add schedule time</h2>
-      <label for="event-title">What is planned?</label>
-      <input id="event-title" name="title" type="text" maxlength="100" required>
-      <label for="event-date">Date</label>
-      <input id="event-date" name="date" type="date" required>
-      <label for="event-time">Time (optional)</label>
-      <input id="event-time" name="time" type="time">
-      <label for="event-type">Activity type</label>
-      <select id="event-type" name="type">
-        <option value="appointments">Appointments</option>
-        <option value="daily">Daily care</option>
-        <option value="family">Family time</option>
-        <option value="wellness">Wellness</option>
-      </select>
-      <div class="calendar-dialog-actions">
-        <button type="button" class="calendar-cancel">Cancel</button>
-        <button type="submit" class="calendar-save">Save time</button>
-      </div>
-    </form>`;
-  document.body.append(dialog);
-
-  const addButton = calendar.querySelector('#add-event');
-  const eventForm = dialog.querySelector('form');
-  addButton.addEventListener('click', () => {
-    eventForm.reset();
-    eventForm.elements.namedItem('date').value = dateKey(focusedDate);
-    dialog.showModal();
-    eventForm.elements.namedItem('title').focus();
-  });
-  dialog.querySelector('.calendar-cancel').addEventListener('click', () => dialog.close());
-  eventForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const formData = new FormData(eventForm);
-    const item = {
-      id: (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
-      title: String(formData.get('title')).trim(),
-      date: String(formData.get('date')),
-      time: String(formData.get('time')),
-      type: String(formData.get('type'))
-    };
-    if (!item.title || !item.date) return;
-    events.push(item);
-    try {
-      localStorage.setItem('nayiz-calendar-events', JSON.stringify(events));
-    } catch (error) {
-      announce('Event added for this session, but could not be saved on this device.');
-    }
-    focusedDate = new Date(`${item.date}T12:00:00`);
-    dialog.close();
-    render();
-    announce(`${item.title} added for ${dayFormatter.format(focusedDate)}.`);
-  });
 
   render();
 });
