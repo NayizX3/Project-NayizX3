@@ -53,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setError(input, error, fieldMessage);
         if (fieldMessage && !firstInvalid) firstInvalid = input;
       });
-
       if (sourceInputs.length && !sourceInputs.some((option) => option.checked)) {
         sourceInputs.forEach((option) => option.setAttribute('aria-invalid', 'true'));
         if (sourceError) {
@@ -62,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (!firstInvalid) firstInvalid = sourceInputs[0];
       }
-
       if (firstInvalid) {
         event.preventDefault();
         firstInvalid.focus();
@@ -94,17 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
     loadFact();
   }
 
-  // Interactive calendar: navigate periods, change views, select days, and save events locally.
+  // Calendar: distinct month, week, and day layouts with working navigation and local event storage.
   const calendar = document.querySelector('.calendar-card');
   if (!calendar) return;
 
   const title = calendar.querySelector('#period-title');
   const viewContainer = calendar.querySelector('#calendar-view');
   const announcement = calendar.querySelector('#calendar-announcement');
-  const todayButton = calendar.querySelector('#go-today');
   const viewButtons = [...calendar.querySelectorAll('.view-option')];
-  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const weekDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const dayFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   const monthFormatter = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
   const today = new Date();
@@ -113,7 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let events = [];
   try {
     const saved = JSON.parse(localStorage.getItem('nayiz-calendar-events') || '[]');
-    if (Array.isArray(saved)) events = saved.filter((item) => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.title === 'string');
+    if (Array.isArray(saved)) {
+      events = saved.filter((item) => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.title === 'string')
+        .map((item) => ({ ...item, time: typeof item.time === 'string' ? item.time : '', type: typeof item.type === 'string' ? item.type : 'daily' }));
+    }
   } catch (error) {
     console.warn('Calendar events could not be loaded from this device.', error);
   }
@@ -124,24 +122,8 @@ document.addEventListener('DOMContentLoaded', () => {
     result.setDate(result.getDate() - ((result.getDay() + 6) % 7));
     return result;
   };
-  const eventsFor = (date) => events.filter((item) => item.date === dateKey(date)).sort((a, b) => a.time.localeCompare(b.time));
+  const eventsFor = (date) => events.filter((item) => item.date === dateKey(date)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
   const announce = (message) => { announcement.textContent = message; };
-
-  function makeEventList(date) {
-    const list = document.createElement('ul');
-    list.className = 'calendar-event-list';
-    eventsFor(date).forEach((item) => {
-      const row = document.createElement('li');
-      row.className = `calendar-event ${item.type || 'daily'}`;
-      const time = document.createElement('time');
-      time.textContent = item.time ? `${item.time} ` : '';
-      const name = document.createElement('span');
-      name.textContent = item.title;
-      row.append(time, name);
-      list.append(row);
-    });
-    return list;
-  }
 
   function renderMonth() {
     const grid = document.createElement('div');
@@ -174,8 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const dayEvents = eventsFor(date);
       dayEvents.slice(0, 2).forEach((item) => {
         const chip = document.createElement('span');
-        chip.className = `calendar-event-chip ${item.type || 'daily'}`;
-        chip.textContent = item.title;
+        chip.className = `calendar-event-chip ${item.type}`;
+        chip.textContent = `${item.time ? `${item.time} ` : ''}${item.title}`;
         button.append(chip);
       });
       if (dayEvents.length > 2) {
@@ -185,9 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
         button.append(extra);
       }
       button.addEventListener('click', () => {
-        focusedDate = date;
+        focusedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
         render();
-        announce(`${dayFormatter.format(date)} selected.`);
+        announce(`${dayFormatter.format(date)} selected. Choose Day or Week to see its schedule.`);
       });
       grid.append(button);
     }
@@ -195,41 +177,84 @@ document.addEventListener('DOMContentLoaded', () => {
     title.textContent = monthFormatter.format(focusedDate);
   }
 
-  function renderDayOrWeek() {
-    const isWeek = view === 'week';
-    const days = isWeek ? Array.from({ length: 7 }, (_, index) => {
-      const start = startOfWeek(focusedDate);
-      return new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
-    }) : [focusedDate];
-    const grid = document.createElement('div');
-    grid.className = `calendar-list-view ${isWeek ? 'week-list-view' : 'day-list-view'}`;
-    grid.setAttribute('aria-label', isWeek ? 'Events for this week' : `Events for ${dayFormatter.format(focusedDate)}`);
+  function makeEventList(date) {
+    const list = document.createElement('ul');
+    list.className = 'calendar-event-list';
+    eventsFor(date).forEach((item) => {
+      const row = document.createElement('li');
+      row.className = `calendar-event ${item.type}`;
+      const time = document.createElement('time');
+      if (item.time) {
+        time.dateTime = item.time;
+        time.textContent = item.time;
+      } else {
+        time.textContent = 'All day';
+      }
+      const name = document.createElement('span');
+      name.textContent = item.title;
+      row.append(time, name);
+      list.append(row);
+    });
+    return list;
+  }
 
-    days.forEach((date) => {
+  function renderDay() {
+    const day = document.createElement('section');
+    day.className = 'calendar-list-day calendar-day-agenda';
+    day.setAttribute('aria-label', `Schedule for ${dayFormatter.format(focusedDate)}`);
+    const heading = document.createElement('h3');
+    heading.textContent = dayFormatter.format(focusedDate);
+    day.append(heading);
+    const list = makeEventList(focusedDate);
+    if (!list.children.length) {
+      const empty = document.createElement('p');
+      empty.className = 'calendar-empty';
+      empty.textContent = 'Nothing scheduled for this day. Use “Add time” to add an event.';
+      day.append(empty);
+    } else {
+      day.append(list);
+    }
+    viewContainer.replaceChildren(day);
+    title.textContent = dayFormatter.format(focusedDate);
+  }
+
+  function renderWeek() {
+    const grid = document.createElement('div');
+    grid.className = 'calendar-list-view week-list-view';
+    grid.setAttribute('aria-label', 'Schedule for this week');
+    const start = startOfWeek(focusedDate);
+    for (let index = 0; index < 7; index += 1) {
+      const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
       const day = document.createElement('section');
       day.className = 'calendar-list-day';
-      const heading = document.createElement('h3');
-      heading.textContent = dayFormatter.format(date);
-      day.append(heading);
+      if (dateKey(date) === dateKey(today)) day.classList.add('is-today');
+      const selectDay = document.createElement('button');
+      selectDay.type = 'button';
+      selectDay.className = 'week-day-heading';
+      selectDay.textContent = dayFormatter.format(date);
+      selectDay.setAttribute('aria-label', `Show day view for ${dayFormatter.format(date)}`);
+      selectDay.addEventListener('click', () => {
+        focusedDate = date;
+        view = 'day';
+        render();
+        announce(`Day view: ${dayFormatter.format(date)}.`);
+      });
+      day.append(selectDay);
       const list = makeEventList(date);
-      if (!list.children.length) {
+      if (list.children.length) day.append(list);
+      else {
         const empty = document.createElement('p');
         empty.className = 'calendar-empty';
-        empty.textContent = 'Nothing scheduled. Use “Add time” to add an event.';
+        empty.textContent = 'No times scheduled';
         day.append(empty);
-      } else {
-        day.append(list);
       }
       grid.append(day);
-    });
-    viewContainer.replaceChildren(grid);
-    if (isWeek) {
-      const start = startOfWeek(focusedDate);
-      const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
-      title.textContent = `${monthNames[start.getMonth()]} ${start.getDate()} – ${monthNames[end.getMonth()]} ${end.getDate()}, ${end.getFullYear()}`;
-    } else {
-      title.textContent = dayFormatter.format(focusedDate);
     }
+    viewContainer.replaceChildren(grid);
+    const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+    const startLabel = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(start);
+    const endLabel = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(end);
+    title.textContent = `${startLabel} – ${endLabel}`;
   }
 
   function render() {
@@ -239,15 +264,17 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-pressed', String(active));
     });
     if (view === 'month') renderMonth();
-    else renderDayOrWeek();
+    else if (view === 'week') renderWeek();
+    else renderDay();
   }
 
   function shiftPeriod(amount) {
-    const unit = view === 'month' ? 'month' : 'date';
     if (view === 'month') {
       focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth() + amount, 1);
+    } else if (view === 'week') {
+      focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount * 7);
     } else {
-      focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount * (unit === 'date' && view === 'week' ? 7 : 1));
+      focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), focusedDate.getDate() + amount);
     }
     render();
     announce(title.textContent);
@@ -255,12 +282,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   calendar.querySelector('#previous-period').addEventListener('click', () => shiftPeriod(-1));
   calendar.querySelector('#next-period').addEventListener('click', () => shiftPeriod(1));
-  todayButton.addEventListener('click', () => {
-    focusedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  calendar.querySelector('#go-today').addEventListener('click', () => {
+    const now = new Date();
+    focusedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     render();
     announce(`Returned to today, ${dayFormatter.format(focusedDate)}.`);
   });
   viewButtons.forEach((button) => button.addEventListener('click', () => {
+    if (!['day', 'week', 'month'].includes(button.dataset.view)) return;
     view = button.dataset.view;
     render();
     announce(`${button.textContent} view selected.`);
@@ -296,9 +325,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const eventForm = dialog.querySelector('form');
   addButton.addEventListener('click', () => {
     eventForm.reset();
-    eventForm.elements.date.value = dateKey(focusedDate);
+    eventForm.elements.namedItem('date').value = dateKey(focusedDate);
     dialog.showModal();
-    eventForm.elements.title.focus();
+    eventForm.elements.namedItem('title').focus();
   });
   dialog.querySelector('.calendar-cancel').addEventListener('click', () => dialog.close());
   eventForm.addEventListener('submit', (event) => {

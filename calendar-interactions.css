@@ -44,13 +44,46 @@
 
 .calendar-list-day {
   min-width: 0;
+  min-height: 150px;
   padding: 12px;
   border: 2px solid #000;
   background: rgb(0, 252, 0);
 }
 
-.calendar-list-day h3 {
-  margin: 0 0 10px;
+.calendar-list-day.is-today {
+  box-shadow: inset 0 0 0 3px var(--primary-color);
+}
+
+.week-day-heading {
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.week-day-heading:hover,
+.week-day-heading:focus-visible {
+  text-decoration: underline;
+}
+
+.calendar-day-agenda {
+  min-height: 160px;
+  margin: 16px;
+}
+
+.calendar-day-agenda .calendar-event {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  max-width: 700px;
+  padding: 10px;
   font-size: 16px;
 }
 
@@ -126,6 +159,12 @@
 }
 
 @media (max-width: 768px) {
+  .week-list-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
   .week-list-view {
     grid-template-columns: 1fr;
   }
