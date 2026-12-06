@@ -1,0 +1,132 @@
+/* Calendar interactions: event chips, selected dates, alternate views, and dialog. */
+.month-day.is-selected {
+  box-shadow: inset 0 0 0 3px var(--primary-color);
+}
+
+.calendar-event-chip,
+.calendar-event {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  color: #111;
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.calendar-event-chip.appointments,
+.calendar-event.appointments { background: #d7c7f0; }
+.calendar-event-chip.daily,
+.calendar-event.daily { background: #b7e5bf; }
+.calendar-event-chip.family,
+.calendar-event.family { background: #ffd1a8; }
+.calendar-event-chip.wellness,
+.calendar-event.wellness { background: #b8eaff; }
+
+.calendar-more-events {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.calendar-list-view {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.week-list-view {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-list-day {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #000;
+  background: rgb(0, 252, 0);
+}
+
+.calendar-list-day h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.calendar-event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-empty {
+  font-size: 14px;
+}
+
+.calendar-dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: 0;
+  border: 4px solid #000;
+  background: rgb(0, 252, 0);
+  color: #000;
+}
+
+.calendar-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.calendar-event-form {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+}
+
+.calendar-event-form h2 {
+  margin: 0 0 8px;
+}
+
+.calendar-event-form input,
+.calendar-event-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 2px solid #000;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.calendar-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.calendar-dialog-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #000;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendar-dialog-actions .calendar-save {
+  background: rgb(0, 252, 0);
+}
+
+.calendar-dialog :focus-visible,
+.calendar-card button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .week-list-view {
+    grid-template-columns: 1fr;
+  }
+}
