@@ -1,13 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const openerKey = 'nayizx3-dragonstrike-seen';
-  if (!sessionStorage.getItem(openerKey)) {
+  {
     const opener = document.createElement('div');
     opener.className = 'dragonstrike-opener';
     opener.setAttribute('role', 'dialog');
     opener.setAttribute('aria-modal', 'true');
     opener.setAttribute('aria-label', 'DragonStrike opening video');
     opener.innerHTML = `
-      <video class="dragonstrike-video" autoplay playsinline controls>
+      <video class="dragonstrike-video" autoplay playsinline controls preload="auto">
         <source src="images/DragonStrike.mp4" type="video/mp4">
         Your browser does not support the video element.
       </video>
@@ -20,13 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('dragonstrike-active');
 
     const closeOpener = () => {
-      sessionStorage.setItem(openerKey, 'true');
       opener.querySelector('video')?.pause();
       opener.remove();
       document.body.classList.remove('dragonstrike-active');
     };
 
     const openerVideo = opener.querySelector('video');
+    if (openerVideo) openerVideo.currentTime = 0;
     const startWithSound = () => {
       if (!openerVideo) return;
       openerVideo.muted = false;
