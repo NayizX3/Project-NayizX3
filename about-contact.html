@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About me | NayizX3</title>
+  <link rel="stylesheet" href="style(project_nayizx3).css">
+  <link rel="stylesheet" href="milestone3-interactions.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="box"><h1>About me</h1></div>
+  </header>
+
+  <h2>MENU</h2>
+  <div class="projects">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Index</a></li>
+        <li><a href="projectspage.html">Projects/Work</a></li>
+        <li><a href="about-contact.html">About &amp; Contact</a></li>
+        <li><a href="project_nayizX3.html">Home</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section>
+      <h2>Who is NayizX3?</h2>
+      <img src="images/NayizX3 face.jpg" alt="This is me!">
+      <p>I am a dark elf succubus that enjoys playing video games and exploring medical herbs with friends and family.
+        I want to be able to spread joy and kindness around the world with the content that I create one smile at a time.
+        So I put myself as an anime character everything is me but the ears and the horn haha ・・・ʕ ˵ ̿–ᴥ ̿– ˵ ʔ</p>
+    </section>
+
+    <section class="api-card" aria-labelledby="fact-heading">
+      <h2 id="fact-heading">Live Random Fact</h2>
+      <p id="fact-status" role="status" aria-live="polite">Loading a fact…</p>
+      <button class="form-button" id="fact-button" type="button">Get another fact</button>
+    </section>
+
+    <section id="hero">
+      <h2>Contact me</h2>
+      <p>Make sure to follow me on my <a href="https://linktr.ee/NayizX3">socials</a>.
+        Want to collab? Contact me at my <a href="mailto:NayizX3@gmail.com">business email</a> or use the form below.</p>
+      <button class="form-button" id="form-toggle" type="button" aria-controls="contact-form" aria-expanded="true">Hide contact form</button>
+      <form id="contact-form" action="mailto:NayizX3@gmail.com" method="POST" enctype="text/plain" novalidate>
+        <p id="form-help">Fields marked required must be completed.</p>
+        <div class="form-field">
+          <label for="name">Name (required):</label>
+          <input type="text" name="name" id="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="email">Email (required):</label>
+          <input type="email" name="email" id="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="subject">Subject (required):</label>
+          <input type="text" name="subject" id="subject" required aria-describedby="subject-error">
+          <p class="error" id="subject-error" aria-live="polite"></p>
+        </div>
+        <fieldset>
+          <legend>How did you hear about me? (required)</legend>
+          <div class="choice">
+            <input type="radio" name="source" id="socials" value="socials" required aria-describedby="source-error">
+            <label for="socials">Socials</label>
+          </div>
+          <div class="choice">
+            <input type="radio" name="source" id="friend" value="friend" aria-describedby="source-error">
+            <label for="friend">Friend</label>
+          </div>
+          <p class="error" id="source-error" aria-live="polite"></p>
+        </fieldset>
+        <div class="form-field">
+          <label for="message">Message (required):</label>
+          <textarea name="message" id="message" rows="5" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error" aria-live="polite"></p>
+        </div>
+        <button class="form-button" type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 NayizX3</p></footer>
+</body>
+</html>

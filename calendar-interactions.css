@@ -1,0 +1,118 @@
+/* Calendar interactions: event chips, selected dates, alternate views, and dialog. */
+.month-day.is-selected {
+  box-shadow: inset 0 0 0 3px var(--primary-color);
+}
+
+.calendar-event-chip,
+.calendar-event {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  color: #111;
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.calendar-event-chip.streams,
+.calendar-event.streams { background: #d7c7f0; }
+.calendar-event-chip.collabs,
+.calendar-event.collabs { background: #ffd1a8; }
+.calendar-event-chip.special-events,
+.calendar-event.special-events { background: #b8eaff; }
+
+.calendar-more-events {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.calendar-list-view {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.week-list-view {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-list-day {
+  min-width: 0;
+  min-height: 150px;
+  padding: 12px;
+  border: 2px solid #000;
+  background: rgb(0, 252, 0);
+}
+
+.calendar-list-day.is-today {
+  box-shadow: inset 0 0 0 3px var(--primary-color);
+}
+
+.week-day-heading {
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.week-day-heading:hover,
+.week-day-heading:focus-visible {
+  text-decoration: underline;
+}
+
+.calendar-day-agenda {
+  min-height: 160px;
+  margin: 16px;
+}
+
+.calendar-day-agenda .calendar-event {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  max-width: 700px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.calendar-event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-empty {
+  font-size: 14px;
+}
+
+.calendar-dialog :focus-visible,
+.calendar-card button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.legend-dot.streams { background: #d7c7f0; }
+.legend-dot.collabs { background: #ffd1a8; }
+.legend-dot.special-events { background: #b8eaff; }
+
+@media (max-width: 768px) {
+  .week-list-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .week-list-view {
+    grid-template-columns: 1fr;
+  }
+}
