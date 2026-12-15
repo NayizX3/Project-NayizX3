@@ -1,4 +1,50 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const openerKey = 'nayizx3-dragonstrike-seen';
+  if (!sessionStorage.getItem(openerKey)) {
+    const opener = document.createElement('div');
+    opener.className = 'dragonstrike-opener';
+    opener.setAttribute('role', 'dialog');
+    opener.setAttribute('aria-modal', 'true');
+    opener.setAttribute('aria-label', 'DragonStrike opening video');
+    opener.innerHTML = `
+      <video class="dragonstrike-video" autoplay playsinline controls>
+        <source src="images/DragonStrike.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+      <div class="dragonstrike-actions">
+        <button class="dragonstrike-enter" type="button">Play With Sound</button>
+        <button class="dragonstrike-skip" type="button">Skip Intro</button>
+      </div>
+    `;
+    document.body.append(opener);
+    document.body.classList.add('dragonstrike-active');
+
+    const closeOpener = () => {
+      sessionStorage.setItem(openerKey, 'true');
+      opener.querySelector('video')?.pause();
+      opener.remove();
+      document.body.classList.remove('dragonstrike-active');
+    };
+
+    const openerVideo = opener.querySelector('video');
+    const startWithSound = () => {
+      if (!openerVideo) return;
+      openerVideo.muted = false;
+      openerVideo.volume = 1;
+      openerVideo.play().catch(() => {
+        openerVideo.controls = true;
+      });
+    };
+
+    openerVideo?.addEventListener('loadedmetadata', startWithSound, { once: true });
+    window.addEventListener('pointerdown', startWithSound, { once: true });
+    window.addEventListener('keydown', startWithSound, { once: true });
+
+    opener.querySelector('.dragonstrike-enter')?.addEventListener('click', startWithSound);
+    opener.querySelector('.dragonstrike-skip')?.addEventListener('click', closeOpener);
+    openerVideo?.addEventListener('ended', closeOpener);
+  }
+
   // Contact-page interactions are optional because this script is also loaded on index.html.
   const formToggle = document.querySelector('#form-toggle');
   const contactForm = document.querySelector('#contact-form');

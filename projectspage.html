@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | NayizX3</title>
   <link rel="stylesheet" href="style(project_nayizx3).css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -24,10 +25,36 @@
   </div>
 
   <main>
-    <section id="hero">
+    <section id="hero" class="first-websites">
       <h2>First websites!</h2>
-      <p><a href="https://nayizx3.github.io/My_First_Website_Homework_2/">Website 1</a></p>
+      <details class="external-project-details">
+        <summary>View Website 1 on This Page</summary>
+        <iframe
+          title="My first website"
+          src="https://nayizx3.github.io/My_First_Website_Homework_2/"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </details>
+      <a class="external-project-link" href="https://nayizx3.github.io/My_First_Website_Homework_2/" target="_blank" rel="noopener noreferrer">Open Website 1 in a New Tab</a>
     </section>
+
+    <section class="spacehey-profile" aria-labelledby="spacehey-heading">
+      <h2 id="spacehey-heading">My SpaceHey Profile</h2>
+      <div class="spacehey-actions">
+        <details class="spacehey-details">
+          <summary>View Profile on This Page</summary>
+          <iframe
+            title="NayizX3 SpaceHey profile"
+            src="https://spacehey.com/nayiz"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </details>
+        <a href="https://spacehey.com/nayiz" target="_blank" rel="noopener noreferrer">Open SpaceHey in a New Tab</a>
+      </div>
+    </section>
+
   </main>
 
   <footer><p>&copy; 2026 NayizX3</p></footer>
