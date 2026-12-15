@@ -26,33 +26,37 @@
     </div>
     <main>
 <section id="hero">
-    <img src="images/images1.jpg" width="200" alt= shippo looking adorable>
-    <div class=".dim">
-    <div class="box2"><h2>Nayiz's Schedule</h2>
-    <div style="background-color: aquamarine;"> Monday
-    <p style="font-size: small;">4pm-4am</p>
+    <img src="images/images1.jpg" width="200" alt="Shippo looking adorable">
+
+    <div class="calendar-card" aria-label="NayizX3 schedule calendar">
+      <div class="calendar-toolbar">
+        <div class="date-heading">
+          <button class="icon-button" id="previous-period" type="button" aria-label="Previous period">&#8249;</button>
+          <h2 id="period-title">Schedule</h2>
+          <button class="icon-button" id="next-period" type="button" aria-label="Next period">&#8250;</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="today-button" id="go-today" type="button">Today</button>
+          <div class="view-switch" aria-label="Calendar view">
+            <button class="view-option" type="button" data-view="month" aria-pressed="true">Month</button>
+            <button class="view-option" type="button" data-view="week" aria-pressed="false">Week</button>
+            <button class="view-option" type="button" data-view="day" aria-pressed="false">Day</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendar-view"></div>
+      <p id="calendar-announcement" class="sr-only" aria-live="polite"></p>
+
+      <div class="calendar-footer">
+        <div class="legend" aria-label="Schedule categories">
+          <span><span class="legend-dot streams"></span>Stream times</span>
+          <span><span class="legend-dot collabs"></span>Collabs</span>
+          <span><span class="legend-dot special-events"></span>Special events</span>
+        </div>
+        <p class="note">Make sure to follow the schedule!</p>
+      </div>
     </div>
-    <div style="background-color: aquamarine;"> Tuesday
-    <p style="font-size: small;">4pm-4am</p>
-    </div>
-    <div style="background-color: aquamarine;"> Wednesday
-        <p style="font-size: small;">4pm-4am</p>
-    </div>
-    <div style="background-color: aquamarine;"> Thursday
-    <p style="font-size: small;">4pm-4am</p>
-    </div>
-    <div style="background-color: aquamarine;">Friday
-    <p style="font-size: small;">4pm-4am</p>
-    </div>
-    <div style="background-color: aquamarine;"> Saturday
-    <p style="font-size: small;">4pm-4am</p>
-    </div>
-    <div style="background-color: aquamarine;"> Sunday
-    <p style="font-size: small;">4pm-4am</p>
-    </div>
-    </div>
-    </div>
-    <p class="note"> Make sure to follow my schedule!</p>
 </section>
 <section>
     <p style="color:purple"><h3>Past Streams</h3></p>

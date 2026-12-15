@@ -106,13 +106,26 @@ document.addEventListener('DOMContentLoaded', () => {
   let focusedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   let view = 'month';
 
-  // Add or update published stream schedule events here.
+  const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+  // Add or update published schedule events here.
   // Types: streams, collabs, special-events.
   const SCHEDULE_EVENTS = [];
+
+  // Preserve the published daily stream times from the previous schedule.
+  for (let offset = -180; offset <= 365; offset += 1) {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+    SCHEDULE_EVENTS.push({
+      date: dateKey(date),
+      time: '4:00 PM',
+      title: 'Stream',
+      type: 'streams'
+    });
+  }
+
   const events = SCHEDULE_EVENTS.filter((item) => item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.title === 'string')
     .map((item) => ({ ...item, time: typeof item.time === 'string' ? item.time : '', type: typeof item.type === 'string' ? item.type : 'streams' }));
 
-  const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const startOfWeek = (date) => {
     const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     result.setDate(result.getDate() - ((result.getDay() + 6) % 7));
