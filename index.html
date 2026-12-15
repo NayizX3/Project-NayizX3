@@ -58,9 +58,20 @@
       </div>
     </div>
 </section>
-<section>
+<section class="past-streams">
     <p style="color:purple"><h3>Past Streams</h3></p>
-    <p><a href="https://www.twitch.tv/nayizx3/videos">Watch Past Streams</a></p>
+    <div class="past-streams-actions">
+      <button id="past-streams-toggle" type="button" aria-expanded="false" aria-controls="past-streams-panel">Show Past Videos</button>
+      <a href="https://www.twitch.tv/nayizx3/videos" target="_blank" rel="noopener noreferrer">Open on Twitch</a>
+    </div>
+    <div id="past-streams-panel" class="past-streams-panel" hidden>
+      <iframe
+        id="past-streams-frame"
+        title="NayizX3 past streams"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
 </section>
     </main>
     <footer><p>&copy; 2026 NayizX3</p></footer>

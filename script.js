@@ -294,4 +294,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   render();
+
+  const pastStreamsToggle = document.querySelector('#past-streams-toggle');
+  const pastStreamsPanel = document.querySelector('#past-streams-panel');
+  const pastStreamsFrame = document.querySelector('#past-streams-frame');
+  if (pastStreamsToggle && pastStreamsPanel && pastStreamsFrame) {
+    pastStreamsToggle.addEventListener('click', () => {
+      const isExpanded = pastStreamsToggle.getAttribute('aria-expanded') === 'true';
+      pastStreamsToggle.setAttribute('aria-expanded', String(!isExpanded));
+      pastStreamsPanel.hidden = isExpanded;
+      pastStreamsToggle.textContent = isExpanded ? 'Show Past Videos' : 'Hide Past Videos';
+      if (!isExpanded && !pastStreamsFrame.src) {
+        pastStreamsFrame.src = 'https://www.twitch.tv/nayizx3/videos';
+      }
+    });
+  }
 });
