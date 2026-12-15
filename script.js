@@ -1,4 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.querySelector('.menu-toggle');
+  const siteMenu = document.querySelector('#site-menu');
+  if (menuToggle && siteMenu) {
+    const setMenuOpen = (isOpen) => {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      siteMenu.hidden = !isOpen;
+    };
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    siteMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+  }
+
   const openerKey = 'nayizx3-dragonstrike-seen';
   const navigationEntry = performance.getEntriesByType('navigation')[0];
   if (navigationEntry?.type === 'reload') {
@@ -57,6 +82,28 @@ document.addEventListener('DOMContentLoaded', () => {
           sessionStorage.setItem(openerKey, 'true');
         }
       });
+    });
+  }
+
+  const spaceHeyToggle = document.querySelector('.spacehey-preview-toggle');
+  const spaceHeyPreview = document.querySelector('#spacehey-preview');
+  if (spaceHeyToggle && spaceHeyPreview) {
+    spaceHeyToggle.addEventListener('click', () => {
+      const isExpanded = spaceHeyToggle.getAttribute('aria-expanded') === 'true';
+      spaceHeyToggle.setAttribute('aria-expanded', String(!isExpanded));
+      spaceHeyPreview.hidden = isExpanded;
+      spaceHeyToggle.textContent = isExpanded ? 'View SpaceHey Page' : 'Hide SpaceHey Page';
+    });
+
+    const copyLinkButton = spaceHeyPreview.querySelector('.spacehey-copy-link');
+    const copyStatus = spaceHeyPreview.querySelector('.spacehey-copy-status');
+    copyLinkButton?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('https://spacehey.com/nayiz');
+        if (copyStatus) copyStatus.textContent = 'Profile link copied.';
+      } catch (error) {
+        if (copyStatus) copyStatus.textContent = 'Copy failed. Use the profile link above.';
+      }
     });
   }
 
@@ -129,22 +176,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Live fact widget (only present on the about page).
+  // Live anime-fact widget (only present on the about page).
   const factStatus = document.querySelector('#fact-status');
   const factButton = document.querySelector('#fact-button');
   if (factStatus && factButton) {
     async function loadFact() {
-      factStatus.textContent = 'Loading a fact…';
+      factStatus.textContent = 'Loading an anime fact…';
       factButton.disabled = true;
       try {
-        const response = await fetch('https://api.chucknorris.io/jokes/random');
+        const response = await fetch('https://api.jikan.moe/v4/random/anime');
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
-        if (!data.value) throw new Error('No fact was returned');
-        factStatus.textContent = data.value;
+        const anime = data.data;
+        if (!anime?.title) throw new Error('No anime fact was returned');
+
+        const animeNames = [anime.title, anime.title_english, anime.title_japanese].filter(Boolean);
+        const uniqueNames = [...new Set(animeNames)].join(' / ');
+        const year = anime.year ? ` (${anime.year})` : '';
+        const episodes = typeof anime.episodes === 'number' ? ` It has ${anime.episodes} episode${anime.episodes === 1 ? '' : 's'}.` : '';
+        factStatus.textContent = `${uniqueNames}${year} is ranked in MyAnimeList, and its type is ${anime.type || 'unknown'}.${episodes}`;
       } catch (error) {
-        factStatus.textContent = 'Sorry, the live fact could not be loaded. Please try again.';
-        console.error('Fact API error:', error);
+        const fallbackFacts = [
+          'Sazae-san is the longest-running animated television series, beginning in 1969.',
+          'Astro Boy helped popularize the large-eyed anime art style associated with Osamu Tezuka.',
+          'Hayao Miyazaki co-founded Studio Ghibli in 1985.',
+          'The first televised anime is generally considered to be Instant History, which began in 1961.',
+          'Anime is short for animation in Japanese and is used for both Japanese and non-Japanese animation.'
+        ];
+        factStatus.textContent = fallbackFacts[Math.floor(Math.random() * fallbackFacts.length)];
+        console.warn('Live anime fact API unavailable; using a built-in fact.', error);
       } finally {
         factButton.disabled = false;
       }

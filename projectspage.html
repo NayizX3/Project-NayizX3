@@ -12,17 +12,15 @@
     <div class="box"><h1>Worked on Projects</h1></div>
   </header>
 
-  <h2>MENU</h2>
-  <div class="projects">
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="project_nayizX3.html">Home</a></li>
-        <li><a href="index.html">Index</a></li>
-        <li><a href="projectspage.html">Projects/Work</a></li>
-        <li><a href="about-contact.html">About &amp; Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation menu">Menu</button>
+  <nav id="site-menu" class="site-menu" aria-label="Main navigation" hidden>
+    <ul>
+      <li><a href="project_nayizX3.html">Home</a></li>
+      <li><a href="index.html">Index</a></li>
+      <li><a href="projectspage.html">Projects/Work</a></li>
+      <li><a href="about-contact.html">About &amp; Contact</a></li>
+    </ul>
+  </nav>
 
   <main>
     <section id="hero" class="first-websites">
@@ -42,16 +40,20 @@
     <section class="spacehey-profile" aria-labelledby="spacehey-heading">
       <h2 id="spacehey-heading">My SpaceHey Profile</h2>
       <div class="spacehey-actions">
-        <details class="spacehey-details">
-          <summary>View Profile on This Page</summary>
+        <button class="spacehey-preview-toggle" type="button" aria-expanded="false" aria-controls="spacehey-preview">View SpaceHey Page</button>
+        <div id="spacehey-preview" class="spacehey-preview" hidden>
           <iframe
-            title="NayizX3 SpaceHey profile"
+            title="Interactive NayizX3 SpaceHey page"
             src="https://spacehey.com/nayiz"
             loading="lazy"
-            allowfullscreen>
+            referrerpolicy="no-referrer-when-downgrade">
           </iframe>
-        </details>
-        <a href="https://spacehey.com/nayiz" target="_blank" rel="noopener noreferrer">Open SpaceHey in a New Tab</a>
+          <div class="spacehey-preview-actions">
+            <a href="https://spacehey.com/nayiz" target="_blank" rel="noopener noreferrer">Open Profile on SpaceHey</a>
+            <button class="spacehey-copy-link" type="button">Copy Profile Link</button>
+          </div>
+          <p class="spacehey-copy-status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 

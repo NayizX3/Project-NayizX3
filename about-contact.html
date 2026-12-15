@@ -13,17 +13,15 @@
     <div class="box"><h1>About me</h1></div>
   </header>
 
-  <h2>MENU</h2>
-  <div class="projects">
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="project_nayizX3.html">Home</a></li>
-        <li><a href="index.html">Index</a></li>
-        <li><a href="projectspage.html">Projects/Work</a></li>
-        <li><a href="about-contact.html">About &amp; Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation menu">Menu</button>
+  <nav id="site-menu" class="site-menu" aria-label="Main navigation" hidden>
+    <ul>
+      <li><a href="project_nayizX3.html">Home</a></li>
+      <li><a href="index.html">Index</a></li>
+      <li><a href="projectspage.html">Projects/Work</a></li>
+      <li><a href="about-contact.html">About &amp; Contact</a></li>
+    </ul>
+  </nav>
 
   <main>
     <section>
@@ -35,9 +33,9 @@
     </section>
 
     <section class="api-card" aria-labelledby="fact-heading">
-      <h2 id="fact-heading">Live Random Fact</h2>
-      <p id="fact-status" role="status" aria-live="polite">Loading a fact…</p>
-      <button class="form-button" id="fact-button" type="button">Get another fact</button>
+      <h2 id="fact-heading">Live Random Anime Fact</h2>
+      <p id="fact-status" role="status" aria-live="polite">Loading an anime fact…</p>
+      <button class="form-button" id="fact-button" type="button">Get another anime fact</button>
     </section>
 
     <section id="hero">
