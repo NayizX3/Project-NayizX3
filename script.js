@@ -298,14 +298,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const pastStreamsToggle = document.querySelector('#past-streams-toggle');
   const pastStreamsPanel = document.querySelector('#past-streams-panel');
   const pastStreamsFrame = document.querySelector('#past-streams-frame');
+  const pastStreamOptions = [...document.querySelectorAll('.past-stream-option')];
   if (pastStreamsToggle && pastStreamsPanel && pastStreamsFrame) {
+    const loadPastStream = (videoId) => {
+      const parent = window.location.hostname || 'localhost';
+      pastStreamsFrame.src = `https://player.twitch.tv/?video=${videoId}&parent=${encodeURIComponent(parent)}&muted=true`;
+      pastStreamOptions.forEach((option) => {
+        const active = option.dataset.video === videoId;
+        option.classList.toggle('is-active', active);
+        option.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    pastStreamOptions.forEach((option) => {
+      option.addEventListener('click', () => loadPastStream(option.dataset.video));
+    });
+
     pastStreamsToggle.addEventListener('click', () => {
       const isExpanded = pastStreamsToggle.getAttribute('aria-expanded') === 'true';
       pastStreamsToggle.setAttribute('aria-expanded', String(!isExpanded));
       pastStreamsPanel.hidden = isExpanded;
       pastStreamsToggle.textContent = isExpanded ? 'Show Past Videos' : 'Hide Past Videos';
-      if (!isExpanded && !pastStreamsFrame.src) {
-        pastStreamsFrame.src = 'https://www.twitch.tv/nayizx3/videos';
+      if (!isExpanded && !pastStreamsFrame.src && pastStreamOptions[0]) {
+        loadPastStream(pastStreamOptions[0].dataset.video);
       }
     });
   }
