@@ -133,6 +133,11 @@
   margin-top: 14px;
 }
 
+.past-streams-status {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
 .past-stream-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

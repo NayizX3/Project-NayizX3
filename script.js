@@ -298,30 +298,104 @@ document.addEventListener('DOMContentLoaded', () => {
   const pastStreamsToggle = document.querySelector('#past-streams-toggle');
   const pastStreamsPanel = document.querySelector('#past-streams-panel');
   const pastStreamsFrame = document.querySelector('#past-streams-frame');
-  const pastStreamOptions = [...document.querySelectorAll('.past-stream-option')];
-  if (pastStreamsToggle && pastStreamsPanel && pastStreamsFrame) {
+  const pastStreamList = document.querySelector('.past-stream-list');
+  const pastStreamsStatus = document.querySelector('#past-streams-status');
+
+  if (pastStreamsToggle && pastStreamsPanel && pastStreamsFrame && pastStreamList) {
+    const fallbackVideoIds = ['2934646535', '2954462081', '2955422914', '2956329309', '2958313612'];
+    const cacheKey = 'nayizx3-past-streams';
+
     const loadPastStream = (videoId) => {
       const parent = window.location.hostname || 'localhost';
       pastStreamsFrame.src = `https://player.twitch.tv/?video=${videoId}&parent=${encodeURIComponent(parent)}&muted=true`;
-      pastStreamOptions.forEach((option) => {
+      [...pastStreamList.querySelectorAll('.past-stream-option')].forEach((option) => {
         const active = option.dataset.video === videoId;
         option.classList.toggle('is-active', active);
         option.setAttribute('aria-pressed', String(active));
       });
     };
 
-    pastStreamOptions.forEach((option) => {
-      option.addEventListener('click', () => loadPastStream(option.dataset.video));
-    });
+    const renderVideoList = (videoIds) => {
+      pastStreamList.replaceChildren();
+      videoIds.forEach((videoId, index) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'past-stream-option';
+        option.dataset.video = videoId;
+        option.textContent = `Past Stream ${index + 1}`;
+        option.setAttribute('aria-pressed', 'false');
+        option.addEventListener('click', () => loadPastStream(videoId));
+        pastStreamList.append(option);
+      });
+      const firstOption = pastStreamList.querySelector('.past-stream-option');
+      if (firstOption) loadPastStream(firstOption.dataset.video);
+    };
+
+    const readCachedVideos = () => {
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey));
+        if (cached && Array.isArray(cached.videoIds) && Date.now() - cached.updatedAt < 24 * 60 * 60 * 1000) {
+          return cached.videoIds;
+        }
+      } catch (error) {
+        console.warn('Past stream cache could not be read.', error);
+      }
+      return null;
+    };
+
+    const refreshPastStreams = async () => {
+      const cached = readCachedVideos();
+      if (cached) {
+        renderVideoList(cached);
+        if (pastStreamsStatus) pastStreamsStatus.textContent = 'Updated automatically once every 24 hours.';
+        return;
+      }
+
+      if (pastStreamsStatus) pastStreamsStatus.textContent = 'Checking for recent past streams...';
+      try {
+        const videosUrl = 'https://www.twitch.tv/nayizx3/videos';
+        const sources = [
+          videosUrl,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(videosUrl)}`,
+          `https://corsproxy.io/?url=${encodeURIComponent(videosUrl)}`,
+          `https://cors.isomorphic-git.org/${videosUrl}`
+        ];
+
+        let html = '';
+        let lastError = null;
+        for (const source of sources) {
+          try {
+            const response = await fetch(source);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            html = await response.text();
+            if (html.includes('/videos/')) break;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+        if (!html.includes('/videos/')) throw lastError || new Error('No past video data returned');
+        const videoIds = [...new Set([...html.matchAll(/\/videos\/(\d+)/g)].map((match) => match[1]))].slice(0, 5);
+        const currentIds = videoIds.length ? videoIds : fallbackVideoIds;
+        localStorage.setItem(cacheKey, JSON.stringify({ updatedAt: Date.now(), videoIds: currentIds }));
+        renderVideoList(currentIds);
+        if (pastStreamsStatus) {
+          pastStreamsStatus.textContent = videoIds.length
+            ? 'Recent past streams updated.'
+            : 'Recent stream list unavailable; showing the latest known streams.';
+        }
+      } catch (error) {
+        console.warn('Past streams could not be refreshed.', error);
+        renderVideoList(fallbackVideoIds);
+        if (pastStreamsStatus) pastStreamsStatus.textContent = 'Showing the latest known streams.';
+      }
+    };
 
     pastStreamsToggle.addEventListener('click', () => {
       const isExpanded = pastStreamsToggle.getAttribute('aria-expanded') === 'true';
       pastStreamsToggle.setAttribute('aria-expanded', String(!isExpanded));
       pastStreamsPanel.hidden = isExpanded;
       pastStreamsToggle.textContent = isExpanded ? 'Show Past Videos' : 'Hide Past Videos';
-      if (!isExpanded && !pastStreamsFrame.src && pastStreamOptions[0]) {
-        loadPastStream(pastStreamOptions[0].dataset.video);
-      }
+      if (!isExpanded) refreshPastStreams();
     });
   }
 });
