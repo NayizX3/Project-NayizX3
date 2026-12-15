@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  {
+  const openerKey = 'nayizx3-dragonstrike-seen';
+  const navigationEntry = performance.getEntriesByType('navigation')[0];
+  if (navigationEntry?.type === 'reload') {
+    sessionStorage.removeItem(openerKey);
+  }
+
+  if (!sessionStorage.getItem(openerKey)) {
     const opener = document.createElement('div');
     opener.className = 'dragonstrike-opener';
     opener.setAttribute('role', 'dialog');
@@ -19,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('dragonstrike-active');
 
     const closeOpener = () => {
+      sessionStorage.setItem(openerKey, 'true');
       opener.querySelector('video')?.pause();
       opener.remove();
       document.body.classList.remove('dragonstrike-active');
@@ -42,6 +49,15 @@ document.addEventListener('DOMContentLoaded', () => {
     opener.querySelector('.dragonstrike-enter')?.addEventListener('click', startWithSound);
     opener.querySelector('.dragonstrike-skip')?.addEventListener('click', closeOpener);
     openerVideo?.addEventListener('ended', closeOpener);
+
+    document.querySelectorAll('a[href]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin === window.location.origin) {
+          sessionStorage.setItem(openerKey, 'true');
+        }
+      });
+    });
   }
 
   // Contact-page interactions are optional because this script is also loaded on index.html.

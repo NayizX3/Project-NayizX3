@@ -184,7 +184,25 @@
 }
 
 @media (max-width: 480px) {
+  .past-stream-list {
+    grid-template-columns: 1fr;
+  }
+
+  .past-streams-actions {
+    align-items: stretch;
+  }
+
+  .past-streams-actions button,
+  .past-streams-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
   .week-list-view {
     grid-template-columns: 1fr;
+  }
+
+  .calendar-list-day {
+    min-height: 110px;
   }
 }

@@ -221,9 +221,24 @@ section,
 
 nav ul {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   list-style: none;
   padding: 0 24px;
+}
+
+nav a {
+  display: inline-block;
+  min-height: 44px;
+}
+
+#twitch-live-player {
+  display: block;
+  width: min(100%, 960px);
+  height: 540px;
+  max-width: 100%;
+  margin: 12px auto;
+  border: 3px solid black;
 }
 
 .projects {
@@ -591,12 +606,61 @@ textarea:user-invalid {
 }
 
 @media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  header {
+    padding: 16px;
+  }
+
+  .box {
+    margin: 0;
+    padding: 16px;
+  }
+
   nav ul {
     flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  nav li,
+  nav a {
+    width: 100%;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  #twitch-live-player {
+    height: 360px;
+  }
+
+  .dragonstrike-actions {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .dragonstrike-enter,
+  .dragonstrike-skip {
+    flex: 1;
+    padding: 8px 10px;
   }
 }
 
 @media (max-width: 768px) {
+  main,
+  section,
+  .spacehey-profile,
+  .first-websites,
+  .calendar-card {
+    width: 100%;
+  }
+
   .calendar-toolbar,
   .calendar-footer {
     align-items: flex-start;
