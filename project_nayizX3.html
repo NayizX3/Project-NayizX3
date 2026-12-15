@@ -33,11 +33,18 @@
     </section>
     <h3>Check out my Twitch channel! I stream regularly there!</h3>
     <iframe
-        src="https://twitch.tv/NayizX3"
-        height="400"
-        width="640"
-        allowfullscreen>
-      </iframe>
+      id="twitch-live-player"
+      title="NayizX3 live stream"
+      height="400"
+      width="640"
+      allowfullscreen>
+    </iframe>
+    <p><a href="https://www.twitch.tv/nayizx3" target="_blank" rel="noopener noreferrer">Open NayizX3 on Twitch</a></p>
+    <script>
+      const twitchPlayer = document.querySelector('#twitch-live-player');
+      const parent = window.location.hostname || 'localhost';
+      twitchPlayer.src = `https://player.twitch.tv/?channel=nayizx3&parent=${encodeURIComponent(parent)}&muted=true`;
+    </script>
   </main>
 
   <footer><p>&copy; 2026 NayizX3</p></footer>
